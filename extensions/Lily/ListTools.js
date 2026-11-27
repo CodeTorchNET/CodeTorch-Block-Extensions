@@ -411,21 +411,21 @@
         util,
         "list"
       );
-      if (!list) return false;
-      const listLength = list.value.length;
-      let num1 = 0;
-      let num2 = 0;
       if (!list) return;
-      if (args.NUM1 > args.NUM2) {
-        num1 = args.NUM2 - 1;
-        num2 = args.NUM1 - 1;
-      } else {
-        num1 = args.NUM1 - 1;
-        num2 = args.NUM2 - 1;
-      }
-      const listPart1 = list.value.slice(0, num1);
-      const listPart2 = list.value.slice(num2 + 1, listLength);
-      list.value = listPart1.concat(listPart2);
+      const listLength = list.value.length;
+      const toIndex = (value) => {
+        if (Scratch.Cast.toString(value).trim().toLowerCase() === "last") {
+          return listLength;
+        }
+        return Math.floor(Scratch.Cast.toNumber(value));
+      };
+      const first = toIndex(args.NUM1);
+      const second = toIndex(args.NUM2);
+      const start = Math.max(1, Math.min(first, second));
+      const end = Math.min(listLength, Math.max(first, second));
+      if (start > end) return;
+      list.value.splice(start - 1, end - start + 1);
+      list._monitorUpToDate = false;
     }
 
     deleteAllOfItem(args, util) {
